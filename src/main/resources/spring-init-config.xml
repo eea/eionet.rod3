@@ -18,6 +18,9 @@
         <property name="initialPassword" value="${initial.password}"/>
     </bean>
 
+    <bean id="hostnameVerifyingSSLSocketFactory" class="eionet.rod.util.HostnameVerifyingSSLSocketFactory"
+          init-method="register"/>
+
     <bean id="directoryProperties" class="eionet.directory.DynamicProperties">
         <property name="ldapPrincipal" value="${env.ldap.principal}" />
         <property name="ldapPassword" value="${env.ldap.password}" />
