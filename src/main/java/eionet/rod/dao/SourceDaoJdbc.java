@@ -11,6 +11,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.simple.SimpleJdbcInsert;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.util.HtmlUtils;
 
 import javax.sql.DataSource;
 import java.text.SimpleDateFormat;
@@ -344,14 +345,14 @@ public class SourceDaoJdbc implements SourceDao {
                 ret.append("<li>").append(newLine);
                 if (hasParent) {
                     if (intrumentsListDTO.getClassificator() != null && !intrumentsListDTO.getClassificator().isEmpty()) {
-                        ret.append(intrumentsListDTO.getClassificator()).append("&#160;").append(newLine);
+                        ret.append(HtmlUtils.htmlEscape(intrumentsListDTO.getClassificator())).append("&#160;").append(newLine);
                     }
                 }
                 ret.append("<a href='instruments?id=").append(intrumentsListDTO.getClassId());
                 if ("X".equals(mode)) {
                     ret.append("&amp;mode=X");
                 }
-                ret.append("'>").append(intrumentsListDTO.getClassName()).append("</a>").append(newLine);
+                ret.append("'>").append(HtmlUtils.htmlEscape(String.valueOf(intrumentsListDTO.getClassName()))).append("</a>").append(newLine);
                 ret.append(getHierarchy(intrumentsListDTO.getClassId(), true, mode));
                 ret.append("</li>").append(newLine);
             }

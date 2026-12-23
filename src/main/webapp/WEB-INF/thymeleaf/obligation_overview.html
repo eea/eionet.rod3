@@ -57,7 +57,7 @@
                         <span th:case="'same-as'">Same as</span>
                     </div>
                     <div class="col-xs-8">
-                        <a th:href="@{'/obligations/'+ ${obligationRelation.relObligationId}}" th:utext="${obligationRelation.oblRelationTitle}"></a>
+                        <a th:href="@{'/obligations/'+ ${obligationRelation.relObligationId}}" th:text="${obligationRelation.oblRelationTitle}"></a>
                     </div>
                 </div>
             </div>
