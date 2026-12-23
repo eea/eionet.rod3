@@ -11,21 +11,24 @@
     <security:http entry-point-ref="casEntryPoint" pattern="/**" use-expressions="true" auto-config="false">
         <security:intercept-url pattern="/login" access="isAuthenticated()"/>
         <security:intercept-url pattern="/users/**" access="hasRole('ADMIN')"/>
-        <security:intercept-url pattern="/clients/{clientId}/edit" access="hasRole('EDITOR')"/>
-        <security:intercept-url pattern="/clients/delete/{clientId}" access="hasRole('EDITOR')"/>
-        <security:intercept-url pattern="/clients/delete" access="hasRole('EDITOR')"/>
-        <security:intercept-url pattern="/clients/add" access="hasRole('EDITOR')"/>
-        <security:intercept-url pattern="/obligations/{obligationId}/edit" access="hasRole('EDITOR')"/>
-        <security:intercept-url pattern="/obligations/add/{sourceId}" access="hasRole('EDITOR')"/>
-        <security:intercept-url pattern="/obligations/delete/{obligationId}" access="hasRole('ADMIN')"/>
-        <security:intercept-url pattern="/obligations/delete" access="hasRole('ADMIN')"/>
-        <security:intercept-url pattern="/obligations/edit" access="hasRole('EDITOR')"/>
-        <security:intercept-url pattern="/instruments/edit?sourceId={sourceId}" access="hasRole('EDITOR')"/>
-        <security:intercept-url pattern="/instruments/edit" access="hasRole('EDITOR')"/>
-        <security:intercept-url pattern="/instruments/delete" access="hasRole('ADMIN')"/>
-        <security:intercept-url pattern="/instruments/add" access="hasRole('EDITOR')"/>
-        <security:intercept-url pattern="/harvester" access="hasRole('EDITOR')"/>
-        <security:intercept-url pattern="/subscribe" access="isAuthenticated()"/>
+        <!--
+            Every pattern below ends in /** on purpose. Spring MVC serves a page also when its address has
+            a slash at the end (/clients/delete/7/), and a pattern without /** does not match that spelling,
+            so such a request would fall through to permitAll() at the bottom. The delete rules stand
+            before the edit rules so that the stricter role wins when an address matches both.
+        -->
+        <security:intercept-url pattern="/clients/delete/**" access="hasRole('EDITOR')"/>
+        <security:intercept-url pattern="/clients/add/**" access="hasRole('EDITOR')"/>
+        <security:intercept-url pattern="/clients/*/edit/**" access="hasRole('EDITOR')"/>
+        <security:intercept-url pattern="/obligations/delete/**" access="hasRole('ADMIN')"/>
+        <security:intercept-url pattern="/obligations/add/**" access="hasRole('EDITOR')"/>
+        <security:intercept-url pattern="/obligations/edit/**" access="hasRole('EDITOR')"/>
+        <security:intercept-url pattern="/obligations/*/edit/**" access="hasRole('EDITOR')"/>
+        <security:intercept-url pattern="/instruments/delete/**" access="hasRole('ADMIN')"/>
+        <security:intercept-url pattern="/instruments/edit/**" access="hasRole('EDITOR')"/>
+        <security:intercept-url pattern="/instruments/add/**" access="hasRole('EDITOR')"/>
+        <security:intercept-url pattern="/harvester/**" access="hasRole('EDITOR')"/>
+        <security:intercept-url pattern="/subscribe/**" access="isAuthenticated()"/>
         <security:intercept-url pattern="/**" access="permitAll()"/>
         <security:custom-filter position="CAS_FILTER" ref="casFilter"/>
         <security:logout logout-success-url="/logout"/>
